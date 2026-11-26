@@ -45,9 +45,13 @@ a { color: inherit; text-decoration-color: var(--cran); text-underline-offset: 3
 .bg img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(calc(1.12 - var(--p, 0) * .12)); transform-origin: 50% 45%; will-change: transform; }
 .window { position: relative; z-index: 1; height: 78vh; height: 78svh; }
 .window.tall { height: 115vh; height: 115svh; }
-.band { position: relative; z-index: 1; background: var(--paper); box-shadow: 0 -24px 48px -24px rgba(0,0,0,.55);
+.band { position: relative; z-index: 1; background: var(--paper);
   padding-block: 2.75rem 3.25rem;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.band::before, .band::after { content: ""; position: absolute; left: 0; right: 0; height: clamp(56px, 9vh, 110px); pointer-events: none; }
+.band::before { bottom: 100%; background: linear-gradient(to bottom, rgba(248,243,234,0) 0%, rgba(248,243,234,.55) 55%, var(--paper) 100%); }
+.band::after { top: 100%; background: linear-gradient(to top, rgba(248,243,234,0) 0%, rgba(248,243,234,.55) 45%, var(--paper) 100%); }
+footer.band::after { display: none; }
 .inner { max-width: 40rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
 .kicker { font: 700 .72rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--cran); }
 .band h2 { font-size: clamp(2.5rem, 10vw, 3.75rem); }
@@ -153,7 +157,7 @@ footer.band { padding-block: 2.5rem 3rem; }
   </header>
   <div class="band">
     <div class="inner">
-      <p class="lede">It's the quietest game at the table, and somehow the one people remember.</p>
+      <p class="lede">It's the quietest game at the table, and somehow the one people remember most.</p>
       <p>Everyone writes a few things they're grateful for on slips of paper. The slips get read aloud one at a time. Everyone guesses who wrote it, and then the writer reveals themselves and tells the story behind it. Some are easy. Some surprise you. All of them start a story.</p>
       <div class="need" aria-label="What you need"><span>A bowl</span><span>Slips of paper</span><span>Pens</span><span>15 minutes</span></div>
     </div>

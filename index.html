@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The Gratitude Bowl: a Tormey Thanksgiving table tradition. Write what you're thankful for, fold it, drop it in the bowl, and guess who wrote what. Free printables.">
+<link rel="canonical" href="https://www.gratitude.earth/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.gratitude.earth/">
+<meta property="og:title" content="The Gratitude Bowl">
+<meta property="og:description" content="A Tormey Thanksgiving table tradition, with free printable slips, guess sheets, and rules cards.">
+<meta property="og:image" content="https://www.gratitude.earth/img/hero.jpg">
+<meta name="theme-color" content="#14100d">
+<style>html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}*,*::before,*::after{box-sizing:border-box}</style>
+<title>The Gratitude Bowl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Layout: photo windows pinned full-screen; full-width paper bands scroll up over each photo and act as the break before the next one. Single deliberate look. */
+:root {
+  --night: #14100d;        /* ground behind photos */
+  --paper: #f8f3ea;        /* content bands */
+  --slip: #fffdf8;         /* paper slips */
+  --ink: #221c17;
+  --soft: #6b5f55;
+  --cran: #8e2433;         /* cranberry accent */
+  --gold: #d29a3a;         /* candlelight gold, type on photos */
+  --rule: #e2d8c8;
+  --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --body: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+  color-scheme: light;
+}
+[hidden] { display: none !important; }
+html { background: var(--night); }
+body { background: var(--night); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; line-height: 1.02; text-wrap: balance; letter-spacing: -.01em; }
+p { margin: 0; }
+a { color: inherit; text-decoration-color: var(--cran); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- chapters: photo window + paper band ---------- */
+.ch { position: relative; overflow-x: clip; }
+.bg { position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; overflow: hidden; z-index: 0; }
+.bg img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(calc(1.12 - var(--p, 0) * .12)); transform-origin: 50% 45%; will-change: transform; }
+.window { position: relative; z-index: 1; height: 78vh; height: 78svh; }
+.window.tall { height: 115vh; height: 115svh; }
+.band { position: relative; z-index: 1; background: var(--paper); box-shadow: 0 -24px 48px -24px rgba(0,0,0,.55);
+  padding-block: 2.75rem 3.25rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.inner { max-width: 40rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
+.kicker { font: 700 .72rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--cran); }
+.band h2 { font-size: clamp(2.5rem, 10vw, 3.75rem); }
+.band .head { display: flex; flex-direction: column; gap: .45rem; }
+.meta { font-size: .9rem; color: var(--soft); }
+
+/* ---------- hero ---------- */
+.hero .bg img { object-position: 46% 70%; }
+.hero .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,16,13,.35) 0%, rgba(20,16,13,0) 30%, rgba(20,16,13,.15) 55%, rgba(20,16,13,.85) 100%); }
+.cover { box-sizing: border-box; position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end;
+  padding-block: 0 max(10svh, calc(env(safe-area-inset-bottom, 0px) + 2.5rem)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.cover .inner { gap: 1rem; text-shadow: 0 2px 24px rgba(0,0,0,.6); color: #f3ece2; width: 100%; }
+.cover .kicker { color: #f6c873; font-size: .92rem; font-weight: 700; letter-spacing: .16em; line-height: 1.3; text-shadow: 0 1px 2px rgba(0,0,0,.85), 0 2px 18px rgba(0,0,0,.7); }
+.cover h1 { font-size: clamp(4rem, 19vw, 7.5rem); line-height: .88; color: #fff; }
+.cover h1 em { color: var(--gold); }
+.cover p { font-size: 1.15rem; max-width: 26rem; }
+.cue { font: 700 .72rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; opacity: .85; display: flex; align-items: center; gap: .6rem; }
+.cue::after { content: ""; width: 1px; height: 2.2rem; background: currentColor; animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
+@keyframes cue { 0%,100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+.lede { font: italic 400 1.9rem/1.15 var(--display); }
+.need { display: flex; flex-wrap: wrap; gap: .4rem; }
+.need span { border: 1px solid var(--rule); padding: .2rem .7rem; font-size: .88rem; border-radius: 999px; background: var(--slip); }
+
+/* ---------- steps ---------- */
+.steps { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1.1rem 2rem; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2.4rem 1fr; gap: .2rem .8rem; align-items: baseline; }
+.steps li::before { content: counter(s); grid-row: span 2; font: italic 400 2.6rem/.8 var(--display); color: var(--cran); }
+.steps b { font: 400 1.5rem/1.1 var(--display); }
+.steps p { grid-column: 2; }
+@media (min-width: 720px) { .steps { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- sharpen slips ---------- */
+.slips { display: grid; gap: .7rem; }
+@media (min-width: 720px) { .slips { grid-template-columns: 1fr 1fr; } }
+.slip { all: unset; box-sizing: border-box; cursor: pointer; background: var(--slip); border: 1px solid var(--rule); padding: .85rem 1rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .8rem; box-shadow: 0 6px 14px -10px rgba(0,0,0,.3); }
+.slip:nth-child(odd) { transform: rotate(-.6deg); } .slip:nth-child(even) { transform: rotate(.5deg); }
+.slip:focus-visible { outline: 3px solid var(--cran); outline-offset: 2px; }
+.slip .t { font: 500 1.65rem/1.15 var(--hand); color: var(--ink); }
+.slip .tag { font: 700 .66rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+.slip[aria-pressed="false"] .t { color: var(--soft); text-decoration: line-through; text-decoration-color: var(--cran); text-decoration-thickness: 2px; }
+.slip[aria-pressed="true"] .tag { color: var(--cran); }
+
+/* ---------- draw a prompt ---------- */
+.draw { all: unset; display: block; box-sizing: border-box; cursor: pointer; width: 100%; max-width: 32rem; perspective: 900px; }
+.draw:focus-visible { outline: 3px solid var(--cran); outline-offset: 4px; }
+.sheet { position: relative; min-height: 11rem; background: var(--slip); border: 1px solid var(--rule); box-shadow: 0 18px 36px -18px rgba(0,0,0,.4);
+  display: flex; flex-direction: column; justify-content: center; gap: .6rem; padding: 1.4rem 1.5rem; transform: rotate(-1.2deg); }
+.sheet::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed #e6dccb; }
+.sheet small { position: relative; font: 700 .68rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--cran); }
+.sheet p { position: relative; font: 700 clamp(1.7rem, 7vw, 2.3rem)/1.1 var(--hand); }
+.draw.go .sheet { animation: unfold .55s cubic-bezier(.2,.8,.2,1); }
+@keyframes unfold { 0% { transform: rotate(-1.2deg) rotateX(88deg) translateY(-30px); opacity: .2; } 100% { transform: rotate(-1.2deg); opacity: 1; } }
+
+/* ---------- printables ---------- */
+.prints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; max-width: 30rem; }
+.prints figure { margin: 0; min-width: 0; }
+.mini { background: #fff; border: 1px solid var(--rule); aspect-ratio: 8.5 / 11; max-width: 100%; padding: 8%; display: grid; box-shadow: 0 8px 18px -12px rgba(0,0,0,.35); }
+.mini.slipsheet { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, 1fr); padding: 6%; }
+.mini.slipsheet i { border: 1px dashed #c9bfae; }
+.mini.guess { align-content: start; }
+.mini.guess i { border-bottom: 1px solid #ddd3c2; height: .42rem; }
+.mini.guess i:first-child { border-bottom: 2px solid var(--ink); height: .7rem; }
+.mini.howto { grid-template-rows: 1fr 1fr; padding: 6%; }
+.mini.howto i { border: 1px dashed #c9bfae; background: repeating-linear-gradient(#fff 0 6px, #eee6d8 6px 7px); background-clip: content-box; padding: 14%; }
+.prints figcaption { font-size: .82rem; font-weight: 700; margin-top: .4rem; }
+.btn { display: inline-block; font: 700 .95rem/1 var(--body); padding: .9rem 1.25rem; background: var(--ink); color: var(--paper); text-decoration: none; align-self: flex-start; }
+.btn:hover { background: var(--cran); }
+
+/* ---------- closing ---------- */
+.closing .window { display: flex; align-items: flex-end; padding-bottom: 6svh;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.closing .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,16,13,0) 25%, rgba(20,16,13,.78) 100%); }
+.closing .window .inner { width: 100%; }
+.closing h2 { font-size: clamp(3.2rem, 15vw, 5.5rem); color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.6); }
+.closing h2 em { color: #f4c36a; }
+footer.band { padding-block: 2.5rem 3rem; }
+.sign { font: italic 400 1.6rem/1.2 var(--display); }
+.contact { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: baseline; }
+.contact a { font-weight: 700; }
+.credit { font-size: .9rem; color: var(--soft); border-top: 1px solid var(--rule); padding-top: 1.1rem; }
+.credit a { color: var(--ink); }
+
+@media (min-width: 1200px) { html { font-size: 112.5%; } .inner { max-width: 44rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .bg img { transform: none !important; }
+  .cue::after, .draw.go .sheet { animation: none; }
+}
+</style>
+</head>
+<body>
+
+
+<!-- 1. COVER + intro -->
+<section class="ch hero" aria-label="The Gratitude Bowl">
+  <div class="bg"><img src="img/hero.jpg" alt="A Thanksgiving table set with gold flatware, cranberry sauce, and a child's handwritten place card that says daddy"></div>
+  <header class="cover">
+    <div class="inner">
+      <span class="kicker">A Tormey Thanksgiving table tradition</span>
+      <h1>The Gratitude <em>Bowl</em></h1>
+      <p>Write down what you're thankful for. Fold it. Drop it in the bowl. Then try to guess who wrote what.</p>
+    </div>
+  </header>
+  <div class="band">
+    <div class="inner">
+      <p class="lede">It's the quietest game at the table, and somehow the one people remember.</p>
+      <p>Everyone writes a few things they're grateful for on slips of paper. The slips get read aloud one at a time. Everyone guesses who wrote it, and then the writer reveals themselves and tells the story behind it. Some are easy. Some surprise you. All of them start a story.</p>
+      <div class="need" aria-label="What you need"><span>A bowl</span><span>Slips of paper</span><span>Pens</span><span>15 minutes</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. HOW TO PLAY -->
+<section class="ch" aria-labelledby="h-play">
+  <div class="bg"><img src="img/rolls.jpg" alt="" style="object-position:55% 60%"></div>
+  <div class="window" aria-hidden="true"></div>
+  <div class="band">
+    <div class="inner">
+      <div class="head"><span class="kicker">How to play</span><h2 id="h-play">Six steps, one bowl</h2></div>
+      <ol class="steps">
+        <li><b>Write</b><p>Give everyone two or three slips. On each one, write one thing you're thankful for. Don't let anyone see.</p></li>
+        <li><b>Fold</b><p>Fold your slips in half and drop them in the bowl. Someone gives it a good stir.</p></li>
+        <li><b>Draw</b><p>Someone draws a slip and reads it out loud.</p></li>
+        <li><b>Guess</b><p>Everyone quietly writes down who they think wrote it.</p></li>
+        <li><b>Reveal</b><p>The writer claims the slip and tells the story behind it. This is the best part. There's almost always more to it than what fit on the paper.</p></li>
+        <li><b>Pass the bowl</b><p>The next person draws, and around it goes until the bowl is empty. Most correct guesses wins, though the stories are the real prize.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3. BE SPECIFIC -->
+<section class="ch" aria-labelledby="h-spec">
+  <div class="bg"><img src="img/sunlit.jpg" alt="" style="object-position:50% 100%; transform-origin:50% 100%"></div>
+  <div class="window tall" aria-hidden="true"></div>
+  <div class="band">
+    <div class="inner">
+      <div class="head"><span class="kicker">The one rule</span><h2 id="h-spec">Be specific</h2></div>
+      <p>A slip that could be anyone's is no fun to guess. Name the dog, the friend, the trip. Tap a slip to sharpen it.</p>
+      <div class="slips">
+        <button class="slip" type="button" aria-pressed="false" data-a="My family" data-b="Sunday calls with my sister in Denver"><span class="t">My family</span><span class="tag">Tap to sharpen</span></button>
+        <button class="slip" type="button" aria-pressed="false" data-a="My health" data-b="A clean scan in June"><span class="t">My health</span><span class="tag">Tap to sharpen</span></button>
+        <button class="slip" type="button" aria-pressed="false" data-a="Our pets" data-b="Biscuit learning to use the dog door"><span class="t">Our pets</span><span class="tag">Tap to sharpen</span></button>
+        <button class="slip" type="button" aria-pressed="false" data-a="Good neighbors" data-b="Whoever shoveled our walk in February"><span class="t">Good neighbors</span><span class="tag">Tap to sharpen</span></button>
+      </div>
+      <p class="meta">Made-up examples.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. DRAW A PROMPT -->
+<section class="ch" aria-labelledby="h-draw">
+  <div class="bg"><img src="img/marsh.jpg" alt=""></div>
+  <div class="window" aria-hidden="true"></div>
+  <div class="band">
+    <div class="inner">
+      <div class="head"><span class="kicker">Drawing a blank?</span><h2 id="h-draw">Pull a prompt from the bowl</h2></div>
+      <button class="draw" id="draw" type="button" aria-describedby="draw-hint">
+        <div class="sheet"><small>Think of&hellip;</small><p id="prompt" aria-live="polite">Someone who showed up for you this year</p></div>
+      </button>
+      <p class="meta" id="draw-hint">Tap the slip for another.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PRINTABLES -->
+<section class="ch" aria-labelledby="h-print">
+  <div class="bg"><img src="img/veg.jpg" alt=""></div>
+  <div class="window" aria-hidden="true"></div>
+  <div class="band">
+    <div class="inner">
+      <div class="head"><span class="kicker">For the table</span><h2 id="h-print">Print before Thanksgiving dinner</h2></div>
+      <div class="prints">
+        <figure><div class="mini slipsheet" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>10 cut-apart slips</figcaption></figure>
+        <figure><div class="mini guess" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>Guess sheet</figcaption></figure>
+        <figure><div class="mini howto" aria-hidden="true"><i></i><i></i></div><figcaption>Rules cards</figcaption></figure>
+      </div>
+      <p>Three letter-size pages: a sheet of slips, a guess sheet for each player, and two half-page rules cards to leave by the bowl.</p>
+      <a class="btn" href="gratitude-bowl-printables.pdf" target="_blank" rel="noopener">Open the printable PDF</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CLOSING + footer -->
+<section class="ch closing" aria-labelledby="h-end">
+  <div class="bg"><img src="img/crust.jpg" alt="A pie with a turkey cut from crust, surrounded by pastry leaves" style="object-position:50% 50%"></div>
+  <div class="window"><div class="inner"><h2 id="h-end">Happy thanks <em>giving.</em></h2></div></div>
+  <footer class="band">
+    <div class="inner">
+      <p class="sign">We've played this at our table for years. If you try it at yours, I'd love to hear the best slip of the night.</p>
+      <div class="contact"><span>Brian Tormey</span><a href="mailto:brian@briantormey.com">brian@briantormey.com</a></div>
+      <p class="credit">The game comes from the <a href="https://www.christianitycove.com/thankful-guessing-game-a-quiet-thanksgiving-game/7442/" target="_blank" rel="noopener">"Thankful Guessing Game"</a> by Mary Kate at Christianity Cove (2015), written as a quiet classroom game for kids. This page adapts it for a family table, with thanks. Photos from our own Thanksgivings.</p>
+    </div>
+  </footer>
+</section>
+
+<script>
+/* gentle zoom-out of each photo as its chapter passes */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const chs = [...document.querySelectorAll('.ch')];
+  let ticking = false;
+  const run = () => {
+    const vh = innerHeight;
+    for (const c of chs) {
+      const r = c.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+      c.style.setProperty('--p', p.toFixed(3));
+    }
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
+  addEventListener('resize', run); run();
+})();
+
+/* sharpen slips */
+document.querySelectorAll('.slip').forEach(b => b.addEventListener('click', () => {
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', on);
+  b.querySelector('.t').textContent = on ? b.dataset.b : b.dataset.a;
+  b.querySelector('.tag').textContent = on ? 'Better' : 'Tap to sharpen';
+}));
+
+/* draw a prompt */
+const prompts = [
+  "Someone who showed up for you this year", "A meal you still think about", "Something that made you laugh until you cried",
+  "A place you got to see", "A small thing that rescued a bad day", "Someone you met for the first time this year",
+  "Something you finally got better at", "A teacher, coach, or boss who helped you", "A moment you were proud of someone else",
+  "A song, book, or show that got you through", "Something hard that turned out fine", "A tradition you hope never ends",
+  "An animal in your life", "Something your body let you do this year", "A message you were glad to get"
+];
+let last = 0;
+const drawBtn = document.getElementById('draw'), promptEl = document.getElementById('prompt');
+drawBtn.addEventListener('click', () => {
+  let i; do { i = Math.floor(Math.random() * prompts.length); } while (i === last);
+  last = i; promptEl.textContent = prompts[i];
+  drawBtn.classList.remove('go'); void drawBtn.offsetWidth; drawBtn.classList.add('go');
+});
+</script>
+
+</body>
+</html>
